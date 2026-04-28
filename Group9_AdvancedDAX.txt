@@ -1,0 +1,33 @@
+--- ADVANCED DAX MEASURES ---
+
+1.Fraud Transactions = CALCULATE(
+    COUNTROWS('dw_etl fact_transactions'),
+    'dw_etl fact_transactions'[fraud_label] = TRUE
+)
+
+2.YoY Growth % = 
+VAR PrevYear =
+    CALCULATE([Total Amount], DATEADD('dw_etl dim_date'[full_date], -1, YEAR))
+RETURN
+DIVIDE([Total Amount] - PrevYear, PrevYear)
+
+3.Chip_Transactions = 
+CALCULATE(
+    COUNTROWS('dw_etl fact_transactions'),
+    'dw_etl fact_transactions'[use_chip] = TRUE()
+)
+
+4.Detected_Anomalies_Today = 
+CALCULATE(
+    COUNTROWS('dw_etl fact_transactions'),
+    NOT(ISBLANK('dw_etl fact_transactions'[error_key])),
+    'dw_etl dim_date'[full_date] = TODAY()
+)
+
+5.Credit Limit Category = 
+SWITCH(
+    TRUE(),
+    [Avg Credit Limit] < 3000, "Low",
+    [Avg Credit Limit] < 8000, "Medium",
+    "High"
+)

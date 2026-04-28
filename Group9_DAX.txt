@@ -1,0 +1,17 @@
+--- BASIC DAX MEASURES ---
+
+1.Total Transactions = COUNTROWS('dw_etl fact_transactions')
+
+2.Total Amount = SUM('dw_etl fact_transactions'[amount])
+
+3.Fraud % = 
+DIVIDE(
+    [Fraud Transactions],
+    [Total Transactions]
+)
+
+4.Avg Credit Limit = AVERAGE('dw dim_card'[credit_limit])
+
+5.Avg_Income = AVERAGE('Customer'[yearly_income])
+
+6.Total_Customers_ = COUNT('Customer'[customer_id])
