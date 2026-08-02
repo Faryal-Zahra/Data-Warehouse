@@ -59,8 +59,3 @@ The core of this project is the **ETL (Extract, Transform, Load)** pipeline that
 2. Review the `.sql` files in any SQL client to see schema design, OLAP/MOLAP logic, and optimization scripts.
 3. Refer to `Group9_FinalReport.pdf` for the complete write-up of methodology, design decisions, and results.
 
-
-
-## 📄 License
-
-No license specified. Please contact the repository owner for usage permissions.
